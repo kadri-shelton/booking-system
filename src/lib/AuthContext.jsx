@@ -24,7 +24,6 @@ export const AuthProvider = ({ children }) => {
         return;
       }
 
-      // Call your own /api/auth/me route which validates the token
       const res = await fetch("/api/auth/me", {
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -39,6 +38,7 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       console.error("User auth check failed:", error);
       setIsAuthenticated(false);
+      localStorage.removeItem("auth_token");
       if (error.status === 401 || error.status === 403) {
         setAuthError({ type: "auth_required", message: "Authentication required" });
       } else {

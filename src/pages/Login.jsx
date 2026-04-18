@@ -20,7 +20,10 @@ export default function Login() {
     setError("");
 
     try {
-      const endpoint = isSignUp ? "/api/auth/register" : "/api/auth/login";
+      const endpoint = isSignUp
+        ? "/api/auth/register"
+        : "/api/auth/login";
+
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -48,29 +51,28 @@ export default function Login() {
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
       <div className="w-full max-w-md bg-card rounded-2xl border border-border shadow-xl p-8 space-y-6">
 
-        {/* Logo */}
         <div className="flex flex-col items-center space-y-3">
           <div className="h-16 w-16 rounded-full bg-accent flex items-center justify-center">
             <span className="text-3xl">✨</span>
           </div>
           <div className="text-center">
             <h1 className="font-heading text-2xl font-semibold">
-              Welcome Back
+              {isSignUp ? "Create Account" : "Welcome Back"}
             </h1>
             <p className="text-muted-foreground text-sm mt-1">
-              {isSignUp ? "Create your account to continue" : "Sign in to continue"}
+              {isSignUp
+                ? "Sign up to manage your salon"
+                : "Sign in to your salon dashboard"}
             </p>
           </div>
         </div>
 
-        {/* Error */}
         {error && (
           <div className="bg-destructive/10 text-destructive text-sm px-4 py-3 rounded-lg border border-destructive/20">
             {error}
           </div>
         )}
 
-        {/* Form */}
         <div className="space-y-4">
           <div className="space-y-1.5">
             <Label>Email</Label>
@@ -118,7 +120,6 @@ export default function Login() {
           </Button>
         </div>
 
-        {/* Toggle */}
         <p className="text-center text-sm text-muted-foreground">
           {isSignUp ? "Already have an account?" : "Need an account?"}{" "}
           <button
