@@ -1,0 +1,45 @@
+{
+  "name": "Service",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Service Name"
+    },
+    "category": {
+      "type": "string",
+      "title": "Category",
+      "enum": [
+        "Hair",
+        "Nails",
+        "Skin",
+        "Makeup",
+        "Massage",
+        "Other"
+      ]
+    },
+    "duration": {
+      "type": "number",
+      "title": "Duration (minutes)"
+    },
+    "price": {
+      "type": "number",
+      "title": "Price"
+    },
+    "description": {
+      "type": "string",
+      "title": "Description"
+    },
+    "is_active": {
+      "type": "boolean",
+      "title": "Active",
+      "default": true
+    }
+  },
+  "required": [
+    "name",
+    "category",
+    "duration",
+    "price"
+  ]
+}

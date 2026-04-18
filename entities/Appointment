@@ -1,0 +1,72 @@
+{
+  "name": "Appointment",
+  "type": "object",
+  "properties": {
+    "client_id": {
+      "type": "string",
+      "title": "Client ID"
+    },
+    "client_name": {
+      "type": "string",
+      "title": "Client Name"
+    },
+    "staff_id": {
+      "type": "string",
+      "title": "Staff ID"
+    },
+    "staff_name": {
+      "type": "string",
+      "title": "Staff Name"
+    },
+    "service_id": {
+      "type": "string",
+      "title": "Service ID"
+    },
+    "service_name": {
+      "type": "string",
+      "title": "Service Name"
+    },
+    "date": {
+      "type": "string",
+      "title": "Date",
+      "format": "date"
+    },
+    "time": {
+      "type": "string",
+      "title": "Time"
+    },
+    "duration": {
+      "type": "number",
+      "title": "Duration (minutes)"
+    },
+    "price": {
+      "type": "number",
+      "title": "Price"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "Scheduled",
+        "Confirmed",
+        "In Progress",
+        "Completed",
+        "Cancelled",
+        "No Show"
+      ],
+      "default": "Scheduled"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notes"
+    }
+  },
+  "required": [
+    "client_name",
+    "staff_id",
+    "service_id",
+    "date",
+    "time",
+    "status"
+  ]
+}

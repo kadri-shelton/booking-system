@@ -1,0 +1,50 @@
+{
+  "name": "Staff",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Full Name"
+    },
+    "role": {
+      "type": "string",
+      "title": "Role",
+      "enum": [
+        "Stylist",
+        "Nail Technician",
+        "Esthetician",
+        "Makeup Artist",
+        "Massage Therapist",
+        "Manager"
+      ]
+    },
+    "email": {
+      "type": "string",
+      "title": "Email"
+    },
+    "phone": {
+      "type": "string",
+      "title": "Phone"
+    },
+    "services": {
+      "type": "array",
+      "title": "Services Offered",
+      "items": {
+        "type": "string"
+      }
+    },
+    "avatar_url": {
+      "type": "string",
+      "title": "Photo URL"
+    },
+    "is_active": {
+      "type": "boolean",
+      "title": "Active",
+      "default": true
+    }
+  },
+  "required": [
+    "name",
+    "role"
+  ]
+}
